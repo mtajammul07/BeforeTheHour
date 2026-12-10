@@ -356,7 +356,7 @@ function viewObject(o) {
     return `<h1 class="vt">${rich(o.title)}</h1>
       <dl class="tomb"><dd class="maker">${esc(o.source)}</dd>${o.narrator ? `<dd>${esc(U.narratedBy)} ${esc(o.narrator)}</dd>` : ''}<dd>${esc(o.compiler)}</dd></dl>
       <div class="pop-label tr"><p>${rich(o.en)}</p>${o.more ? `<p class="more">${rich(o.more)}</p>` : ''}</div>
-      <p class="small">${rich(U.translationNote)}</p>${whoHTML(o)}`;
+      <p class="small">${rich(o.trNote || U.translationNote)}</p>${whoHTML(o)}`;
   }
   if (o.empty) {
     vStage.innerHTML = `<div class="v-empty">${esc(U.noImage)}</div>`;

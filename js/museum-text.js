@@ -66,7 +66,7 @@ window.EXHIBITION = {
   intro: {
     color: "#E9D9BA",
     sources: ["Quran 27:82; 39:68; 54:1", "Muslim 2937", "Muslim 2933"],
-    text: "The Quran and the ḥadith portray the end of the world through words. The Dajjal, the false messiah, is a young man with tightly curled hair, blind in one eye, with *Kaafir* (unbeliever), written between his eyes. A beast will come out of the earth and speak to the people. Gog and Magog break through their wall, wreaking havoc on the earth. The angel Israfil will blow his trumpet, and everything in the heavens and on earth will pass away.\n\n However, texts can do little to portray what any of this looked like. In the illuminations of Islamic cosmic eschatology, this choice was left to the painters. This exhibition brings together eleven artifacts between about 1375 and 2012, as well as supplementary Quranic verses and Ahadeeth (sayings of the Prophet PBUH).",
+    text: "The Quran and the ḥadith portray the end of the world through words. The Dajjal, the false messiah, is a young man with tightly curled hair, blind in one eye, with *Kaafir* (unbeliever) written between his eyes. A beast will come out of the earth and speak to the people. Gog and Magog break through their wall, wreaking havoc on the earth. The angel Israfil will blow his trumpet, and everything in the heavens and on earth will pass away.\n\n However, texts can do little to portray what any of this looked like. In the illuminations of Islamic cosmic eschatology, this choice was left to the painters. This exhibition brings together twelve artifacts between about 1375 and 2012, as well as supplementary Quranic verses and Ahadeeth (sayings of the Prophet PBUH).",
     quote: { ar: "اقْتَرَبَتِ السَّاعَةُ وَانشَقَّ الْقَمَرُ", en: "The Hour has drawn near, and the moon has split.", cite: "Quran 54:1" }
   },
 
@@ -127,7 +127,7 @@ window.EXHIBITION = {
       claim: "Ottoman painters set the signs of the Hour among the soldiers, clothing and walls of their own city",
       color: "#E9E1D3", dark: false, accent: "#2E5468",
       sources: ["Gruber, “Signs of the Hour” (2014)", "Arpacıoğlu and Aksay (2022)", "Yaman (2012)"],
-      text: "October 1591 marked the start of the Islamic year 1000 AH (After Hijrah) and carried with it an increased expectation of the ends of time. Christiane Gruber links the illustrated Ottoman copies of the *Ahval-i Kiyamet* (Conditions of the Resurrection) to these surrounding expectations.\n\nHowever, the depictions made in these times were often based off of the ḥadith and quranic verses, which seldom carried specific details.",
+      text: "October 1591 marked the start of the Islamic year 1000 AH (After Hijrah) and carried with it an increased expectation of the end of time. Christiane Gruber links the illustrated Ottoman copies of the *Ahval-i Kiyamet* (Conditions of the Resurrection) to these surrounding expectations.\n\nHowever, the depictions made in these times were often based on the ḥadith and Quranic verses, which seldom carried specific details.",
       quote: { ar: "وَإِذَا وَقَعَ الْقَوْلُ عَلَيْهِمْ أَخْرَجْنَا لَهُمْ دَابَّةً مِّنَ الْأَرْضِ تُكَلِّمُهُمْ", en: "When the word falls upon them, We will bring out for them a beast from the earth that will speak to them.", cite: "Quran 27:82" },
       objects: [
         { id: "dajjal-text", who: ["dajjal"], stratum: "text", title: "“A young man with tightly curled hair”",
@@ -162,7 +162,7 @@ window.EXHIBITION = {
           source: "Jami al-Tirmidhi 3187; see Ibn Majah 4066", narrator: "Abu Hurayra", compiler: "al-Tirmidhi (d. 892)",
           ar: "تَخْرُجُ الدَّابَّةُ وَمَعَهَا خَاتَمُ سُلَيْمَانَ بْنِ دَاوُدَ وَعَصَا مُوسَى بْنِ عِمْرَانَ عَلَيْهِمَا السَّلاَمُ فَتَجْلُو وَجْهَ الْمُؤْمِنِ بِالْعَصَا وَ تَخْطِمُ أَنْفَ الْكَافِرِ بِالْخَاتَمِ",
           en: "The Beast will come out carrying the seal of Solomon and the staff of Moses. It will make the believer's face shine, and it will stamp the unbeliever's nose with the seal.",
-          more: "Al-Tirmidhi graded this report *hasan gharib* (good but isolated), although later critics judge its chain of narrators to be weak." },
+          more: "Al-Tirmidhi graded this report *hasan* (good), although later scholars, such as the editors of the Darussalam edition, judge it *da'if* (weak)." },
         { id: "dabba-ahval", who: ["beast"], stratum: "page", img: "img/ahval-dabba.jpg",
           title: "The Beast of the Earth emerges", maker: "Ottoman painter, manner of Nakkaş Hasan",
           book: "Ahval-i Kiyamet", place: "Istanbul",
@@ -191,7 +191,7 @@ window.EXHIBITION = {
       claim: "Each court painted the End in its own image, down to the face of the Mahdi",
       color: "#E9E1D3", dark: false, accent: "#8A3B32",
       sources: ["Farhad and Bağcı, *Falnama* (2009)", "Khalili Collection, MSS 979, record", "Chester Beatty Library, CBL T 414 and Per 395.1, records", "Gruber, “Signs of the Hour” (2014), 49"],
-      text: "The books in this room were made for rival courts that each claimed religious authority. After 1501, the Safavid shahs of Iran made Twelver Shia Islam the faith of their state and presented themselves as ruling on behalf of the hidden twelfth Imam, while the Sunni Ottoman sultans fought them for much of the sixteenth century. In the Deccan, in southern India, the Qutb Shahi sultans of Golconda were also Shia and kept close ties with Iran, as the Mughal emperors pressed in on them from the north.\n\nAs the Islamic year 1000 (1591–92) approached, these courts commissioned *falnamas* (books of omens), which a reader opened at random to find a painting and a prediction about his own future. In a world where rival rulers each wished to be seen as rightly guided, the figure of the Mahdi also carried political weight.",
+      text: "The books in this room were made for rival courts that each claimed religious authority. After 1501, the Safavid shahs of Iran made Twelver Shia Islam the faith of their state and presented themselves as ruling on behalf of the hidden twelfth Imam, while the Sunni Ottoman sultans fought them for much of the sixteenth century. In the Deccan, in southern India, the Qutb Shahi sultans of Golconda were also Shia and kept close ties with Iran, as the Mughal emperors pressed in on them from the north.\n\nIn the decades around the Islamic year 1000 (1591–92), these courts commissioned *falnamas* (books of omens), which a reader opened at random to find a painting and a prediction about his own future. In a world where rival rulers each wished to be seen as rightly guided, the figure of the Mahdi also carried political weight.",
       quote: { ar: "يُوَاطِئُ اسْمُهُ اسْمِي وَاسْمُ أَبِيهِ اسْمَ أَبِي", en: "His name will match my name, and his father's name my father's.", cite: "Abu Dawud 4282" },
       objects: [
         { id: "wall-text", who: ["dhulqarnayn", "gogmagog"], stratum: "text", title: "“Bring me blocks of iron”",
@@ -211,7 +211,7 @@ window.EXHIBITION = {
           book: "Falnama (Book of Divination)", place: "India, the Deccan, for the Qutb Shahi court", date: "ca. 1610–30",
           medium: "Ink, opaque watercolor, gold and silver on paper", collection: "Nasser D. Khalili Collection of Islamic Art, London, MSS 979, fol. 4b",
           sources: ["Nasser D. Khalili Collection, MSS 979, collection record (fol. 4b)", "Muslim 2897", "Muslim 2937"],
-          label: "Jesus (Isa), his head wrapped in flames, drives his lance into the Dajjal, who kneels with one arm thrown up. The Dajjal wears a black robe with gold buttons, a white turban with a jeweled ornament and a sword in a gold scabbard, dressed in the manner of a Deccani nobleman. Onlookers fill the city wall and the hill above it, where a veiled figure with a flaming halo watches the scene. The heading of the book itself names this figure as the Imam Mahdi. In Muslim 2897, Isa (Jesus) will kill the Dajjal and show the people his blood on the lance." },
+          label: "Jesus (Isa), his head wrapped in flames, drives his lance into the Dajjal, who kneels with one arm thrown up. The Dajjal wears a black robe with gold buttons, a white turban with a jeweled ornament and a sword in a gold scabbard, dressed in the manner of a Deccani nobleman. Onlookers fill the city wall and the hill above it, where a veiled figure with a flaming halo watches the scene. The heading of the book itself names this figure as the Imam Mahdi. In Muslim 2897, God will kill the Dajjal by the hand of Isa (Jesus), who will show the people his blood on his lance." },
         
           { id: "mahdi-text", who: ["mahdi"], stratum: "text", title: "“A man from my house”",
           source: "Sunan Abi Dawud 4282; see al-Tirmidhi 2230", narrator: "Abdullah ibn Masud", compiler: "Abu Dawud al-Sijistani (d. 889)",
@@ -236,13 +236,13 @@ window.EXHIBITION = {
     {
       id: "last", n: "III", name: "The Last Day", ar: "يَوْمُ الْقِيَامَةِ", gloss: "yawm al-qiyamah (the Day of Resurrection)",
       ask: "Mamluk Egypt and Syria around 1400, Ottoman Istanbul around 1600",
-      claim: "Each painter dressed the angels of the last day for his own court",
+      claim: "Each painter dressed the angels of the last day in the finery of his own time and place",
       color: "#E9E1D3", dark: false, accent: "#A07A33",
       sources: ["Arpacıoğlu and Aksay (2022), 213–15", "Quran 39:68", "The Metropolitan Museum of Art, “The Archangel Israfil”"],
       text: "The angels in this room come from two worlds roughly two centuries apart. Around 1400, Egypt and Syria were ruled by the Mamluks, a regime of soldiers of slave origin based in Cairo, who were mostly Turkic and, by 1400, largely Circassian from the Caucasus. One of the most widely copied books of the period was al-Qazwini's *Aja'ib al-Makhluqat* (Wonders of Creation), a thirteenth-century encyclopedia that placed angels alongside the stars, animals and plants as part of an ordered creation.\n\nIn 1516–17, the Ottoman sultan Selim I conquered the Mamluks and brought Cairo, Mecca and Medina under Ottoman rule. By the late sixteenth century, books about the Last Day were being written and illustrated in Turkish for readers in Istanbul. One of these was the *Ahval-i Kiyamet*, which retold a thirteenth-century Turkish poem by Şeyyad Hamza.",
       quote: { ar: "وَنُفِخَ فِي الصُّورِ فَصَعِقَ مَن فِي السَّمَاوَاتِ وَمَن فِي الْأَرْضِ إِلَّا مَن شَاءَ اللَّهُ", en: "The Trumpet will be blown and all those in the heavens and all those on the earth will fall dead, except those Allah wills ˹to spare˺.", cite: "Quran 39:68" },
       objects: [
-        { id: "israfil-text", who: ["israfil"], stratum: "text", title: "“The trumpet will be blown”",
+        { id: "israfil-text", who: ["israfil"], stratum: "text", trNote: "Translation: Mustafa Khattab, The Clear Quran.", title: "“The trumpet will be blown”",
           source: "Quran 39:68; al-Tirmidhi 2431", narrator: "", compiler: "Scripture, 7th century; al-Tirmidhi (d. 892)",
           ar: "وَنُفِخَ فِى ٱلصُّورِ فَصَعِقَ مَن فِى ٱلسَّمَـٰوَٰتِ وَمَن فِى ٱلْأَرْضِ إِلَّا مَن شَآءَ ٱللَّهُ ۖ ثُمَّ نُفِخَ فِيهِ أُخْرَىٰ فَإِذَا هُمْ قِيَامٌ يَنظُرُونَ ",
           en: "The Trumpet will be blown and all those in the heavens and all those on the earth will fall dead, except those Allah wills ˹to spare˺. Then it will be blown again and they will rise up at once, looking on ˹in anticipation˺.",
@@ -262,7 +262,7 @@ window.EXHIBITION = {
           textDate: "text after a 13th-century poem by Şeyyad Hamza", date: "late 16th–early 17th century",
           medium: "Opaque pigments and gold on paper", collection: "Süleymaniye Library, Istanbul, Hafid Efendi 139, fol. 22a",
           sources: ["Arpacıoğlu and Aksay (2022), 213–14", "Quran 39:68"],
-          label: "Israfil, crowned and winged, holds a long gold trumpet to his mouth with both hands. He wears a red-orange robe over turquoise sleeves, with a gold sash and pink and red wings, and stands between dark trees on a gold ground. The tube folds back on itself and then splits into four branches ending in four bells, which run out of the picture and into the margin. The Ottoman text gives importance to the trumpets four branches: one beneath the Throne of God, one beneath the seven earths, one in the west and one in the east. The Quran names the trumpet but does not describe it." },
+          label: "Israfil, crowned and winged, holds a long gold trumpet to his mouth with both hands. He wears a red-orange robe over turquoise sleeves, with a gold sash and pink and red wings, and stands between dark trees on a gold ground. The tube folds back on itself and then splits into four branches ending in four bells, which run out of the picture and into the margin. The Ottoman text gives importance to the trumpet's four branches: one beneath the Throne of God, one beneath the seven earths, one in the west and one in the east. The Quran names the trumpet but does not describe it." },
         
           { id: "azrail-ahval", who: ["azrail"], stratum: "page", img: "img/ahval-azrail.jpg", dim: true,
           title: "The Angel of Death takes his own soul", maker: "Ottoman painter, manner of Nakkaş Hasan",
@@ -272,9 +272,9 @@ window.EXHIBITION = {
           sources: ["Arpacıoğlu and Aksay (2022), 215"],
           label: "Azrail stands alone, crowned like Israfil, in a dark red kaftan patterned with gold flowers over green sleeves, with a long knotted sash and wings of white, red and blue. He raises his left hand and points one finger at the corner of his eye. According to the Ottoman text, as Arpacıoğlu and Aksay summarize it, he will be ordered to take his own soul once every other soul has been taken. He then lies down and puts a finger into his eye. In the painting, however, he is still standing." }
       ],
-      pairs: [{ title: "One angel, two courts", a: "israfil-qazwini", b: "israfil-ahval",
+      pairs: [{ title: "One angel, two empires", a: "israfil-qazwini", b: "israfil-ahval",
         sources: ["The Metropolitan Museum of Art, “The Archangel Israfil”", "Arpacıoğlu and Aksay (2022), 213–14"],
-        text: "These two angels of the trumpet were painted about two centuries apart and for different courts. The Mamluk painter gave Israfil a white turban, an earring, a red tunic and a Chinese-style cloud to stand on. In contrast, the Ottoman painter gave him a crown, a red-orange robe and a trumpet with four bells. In both cases, the painter dressed the angel of the last day like the most important figures he knew. Israfil was also portrayed in both with his trumpet out of the page, conveying the cosmic scale of his trumpet and idea that he will shatter the world order when it is blown.  ",
+        text: "These two angels of the trumpet were painted about two centuries apart, in different empires. The Mamluk painter gave Israfil a white turban, an earring, a red tunic and a Chinese-style cloud to stand on. In contrast, the Ottoman painter gave him a crown, a red-orange robe and a trumpet with four bells. In both cases, the painter dressed the angel of the last day like the most important figures he knew. Israfil was also portrayed in both with his trumpet out of the page, conveying the cosmic scale of his trumpet and the idea that he will shatter the world order when it is blown.",
         table: { cols: ["Qazwini, Egypt or Syria", "Ahval, Istanbul"], rows: [["Date", "Late 14th–early 15th century", "Late 16th–early 17th century"], ["Headdress", "White turban with a tassel", "Crown"], ["Clothes", "Red tunic, green robe, pink sash", "Red-orange robe, turquoise sleeves, gold sash"], ["Instrument", "One straight horn", "A folded trumpet with four bells"]] } }]
     },
 
@@ -290,7 +290,7 @@ window.EXHIBITION = {
       quote: { ar: "مَكْتُوبٌ بَيْنَ عَيْنَيْهِ كَافِرٌ", en: "Between his eyes is written *Kaafir*.", cite: "Muslim 2933" },
       objects: [
        
-        { id: "kafir-text", who: ["dajjal"], stratum: "text", title: "“The one-eyed liar”",
+        { id: "kafir-text", who: ["dajjal"], stratum: "text", trNote: "Translation: Muhsin Khan, via sunnah.com.", title: "“The one-eyed liar”",
           source: "Sahih al-Bukhari 7131; see Muslim 2933c", narrator: "Anas ibn Malik", compiler: "Muhammad al-Bukhari (d. 870)",
           ar: " مَا بُعِثَ نَبِيٌّ إِلاَّ أَنْذَرَ أُمَّتَهُ الأَعْوَرَ الْكَذَّابَ، أَلاَ إِنَّهُ أَعْوَرُ، وَإِنَّ رَبَّكُمْ لَيْسَ بِأَعْوَرَ، وَإِنَّ بَيْنَ عَيْنَيْهِ مَكْتُوبٌ كَافِرٌ",
           en: "No prophet was sent but that he warned his followers against the one-eyed liar (Ad-Dajjal). Beware! He is blind in one eye, and your Lord is not so, and there will be written between his (Ad-Dajjal's) eyes (the word) Kafir (i.e., disbeliever).",
@@ -326,7 +326,7 @@ window.EXHIBITION = {
 
   credits: [
     "Images reproduced for study from the holding collections named on each label: British Museum, London; Chester Beatty Library, Dublin; Nasser D. Khalili Collection of Islamic Art; Süleymaniye Library, Istanbul (fols. 11b and 15b via Arpacıoğlu and Aksay 2022; fol. 22a via İstanbul Tarihi, istanbultarihi.ist); İstanbul Üniversitesi Kütüphanesi.",
-    "Quran and ḥadith translations are the curator's working renderings. Summaries of the Ottoman text follow Arpacıoğlu and Aksay, and ḥadith are numbered as on sunnah.com.",
+    "Quran 39:68 follows Mustafa Khattab, *The Clear Quran*, and al-Bukhari 7131 follows Muhsin Khan's translation on sunnah.com; the other Quran and ḥadith translations are the curator's working renderings. Summaries of the Ottoman text follow Arpacıoğlu and Aksay, and ḥadith are numbered as on sunnah.com.",
     "The 2012 image is reproduced as evidence of its circulation, and its artist is unidentified."
   ],
   /* ═════════════ 8. Interface text: every button, heading and instruction ═════════════ */
