@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before the Hour</title>
+<meta name="claude:search" content="A walk-through virtual museum exhibition about how Islamic art has pictured the end of the world, from Mamluk and Ottoman manuscripts to Safavid and Deccan omen books and an image posted online in 2012. Visitors move through painted gallery rooms with the scroll wheel or arrow keys, click a work to see it large with its label and sources, and reach the curator's argument on the final wall. Also a digital gallery, online exhibit or museum tour.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/gallery.css">
+</head>
+<body>
+
+<!-- The walk -->
+<main id="gallery" data-ui-label="galleryAria">
+  <div id="scaler"><div id="stage"><div id="world"></div></div></div>
+  <div id="atmos" aria-hidden="true"></div>
+</main>
+
+<header id="hud">
+  <div class="where"><span id="hudNum"></span><span id="hudName" data-ui="entranceHall"></span></div>
+  <div class="tools">
+    <button id="btnIndex" type="button" data-ui="floorPlan"></button>
+  </div>
+</header>
+
+<div id="near" aria-live="polite"></div>
+<div id="hint" data-ui="hint"></div>
+
+<nav id="plan" data-ui-label="planAria"><div class="planbox" id="planMini"></div></nav>
+
+<div id="index" hidden>
+  <div class="index-card" role="dialog" aria-modal="true" aria-labelledby="indexTitle">
+    <button class="x" type="button" data-close data-ui-label="close">×</button>
+    <h2 id="indexTitle" data-ui="floorPlan"></h2>
+    <div class="sub" data-ui="floorPlanSub"></div>
+    <div class="planbox" id="planBig"></div>
+    <div class="plan-key" id="planKey"></div>
+    <div class="rooms-list" id="indexList"></div>
+  </div>
+</div>
+
+<section id="viewer" hidden role="dialog" aria-modal="true" data-ui-label="lookCloser">
+  <div class="v-bar">
+    <span id="vRoom"></span>
+    <span class="v-nav">
+      <button type="button" id="vPrev" data-ui-label="prevObject">‹</button>
+      <button type="button" id="vNext" data-ui-label="nextObject">›</button>
+      <button type="button" id="vBack" data-ui-label="backToGallery">×</button>
+    </span>
+  </div>
+  <div class="v-stage" id="vStage"></div>
+  <article class="v-label" id="vLabel"></article>
+</section>
+
+<div id="zoom" hidden role="dialog" aria-modal="true" data-ui-label="fullScreenAria">
+  <div class="z-bar">
+    <div id="zCap"></div>
+    <div class="z-tools">
+      <button type="button" id="zOut" data-ui-label="zoomOut">−</button><span id="zLevel">100%</span><button type="button" id="zIn" data-ui-label="zoomIn">+</button>
+      <button type="button" id="zFit" data-ui="zoomFit"></button><button type="button" id="zClose" data-ui="zoomClose"></button>
+    </div>
+  </div>
+  <div id="zWrap"><img id="zImg" alt="" draggable="false"></div>
+  <div class="z-hint" data-ui="zoomHint"></div>
+</div>
+
+<!-- ALL text on the site lives in js/museum-text.js -->
+<script src="js/museum-text.js"></script>
+<script src="js/gallery.js"></script>
+</body>
+</html>
