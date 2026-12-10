@@ -17,9 +17,7 @@ const plain = s => String(s ?? '').replace(/\*/g, '').replace(/\[\[[\w-]+\|(.+?)
 const paras = s => String(s).split(/\n\s*\n/).map(p => `<p>${rich(p.trim())}</p>`).join('');
 const draft = (brief, what) => EX.draft && brief ? `<div class="draft"><b>${esc(what)}</b> ${rich(brief)}</div>` : '';
 const body = (text, brief, what) => text ? paras(text) : draft(brief, what);
-const mark = s => `<span class="st st-${s}"><i aria-hidden="true"></i>${esc(EX.strata[s].name)}</span>`;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const cmp = () => `<span class="st st-pair"><i></i>${esc(U.compare)}</span>`;
 const thumb = src => String(src).replace(/^img\//, 'img/t/');
 
 /* ───────── Static page text (index.html carries no words of its own) ───────── */
@@ -69,7 +67,7 @@ function roomPillar(r) {
 }
 function inRoom(r) {
   const list = [...r.objects, ...(r.pairs || [])];
-  return `${quoteHTML(r.quote)}<div class="wt-num" style="margin-top:22px">${esc(U.inThisRoom)}</div><ul class="in-room">${list.map(o => `<li>${o.kind === 'pair' ? cmp() : mark(o.stratum)}<span>${rich(o.title)}</span></li>`).join('')}</ul>`;
+  return quoteHTML(r.quote);
 }
 function arch(z, left, right, lintel, room, hit) {
   const st = wallVars(room);
@@ -110,8 +108,7 @@ function display(o, x, z) {
 const ENTZ = 300;
 plane('star', 900, 900, 0, FL - 8, GZ, 'rotateX(90deg)', STAR);
 Object.assign(gw, { x: -SIDE, z: ENTZ }); gw.node = display(gw, -SIDE, ENTZ); objects.push(gw);
-const keyHTML = `<div class="keyp"><div class="wt-num">${esc(U.howToRead)}</div>
-  <ul class="in-room legend">${Object.keys(EX.strata).map(k => `<li>${mark(k)}<span>${esc(EX.strata[k].line)}</span></li>`).join('')}</ul>
+const keyHTML = `<div class="keyp">
   <p>${rich(U.keyWall)}</p><div class="wt-more">${esc(U.clickIntro)}</div></div>`;
 const kp = plane('disp keywall', 460, 600, SIDE, FL - 300, ENTZ, `rotateY(${-ANG}deg)`, `<div class="fwall"></div>${keyHTML}`, ENTZ + 200, wallVars(entranceRoom));
 kp.dataset.open = 'intro';
@@ -133,7 +130,7 @@ EX.rooms.forEach(room => {
     if (o.stratum === 'screen' && k > 0) {   // a partition before the screen layer
       const pz = oz + GAP / 2;
       plane('partline', W - 120, 6, 0, FL - 2, pz, 'rotateX(90deg)');
-      plane('partsign', 300, 70, ox > 0 ? -SIDE + 40 : SIDE - 40, FL - 260, pz, `rotateY(${ox > 0 ? 50 : -50}deg)`, `${mark('screen')}<span>${esc(U.screenSign)}</span>`, pz + 100);
+      plane('partsign', 300, 70, ox > 0 ? -SIDE + 40 : SIDE - 40, FL - 260, pz, `rotateY(${ox > 0 ? 50 : -50}deg)`, `<span>${esc(U.screenSign)}</span>`, pz + 100);
     }
     Object.assign(o, { x: ox, z: oz });
     o.node = display(o, ox, oz);
@@ -242,7 +239,6 @@ function planSVG(big) {
 }
 const mini = planSVG(false), big = planSVG(true);
 $('#planMini').innerHTML = mini.html; $('#planBig').innerHTML = big.html;
-$('#planKey').innerHTML = Object.keys(EX.strata).map(mark).join('') + `<span class="st st-pair"><i></i>${esc(U.comparison)}</span>`;
 const YOU = [[$('#planMini [data-you]'), mini], [$('#planBig [data-you]'), big]];
 function planInput(e, isBig) {
   const ob = e.target.closest('.ob'), rm = e.target.closest('[data-room]');
@@ -322,7 +318,7 @@ function jump(dir) {
 
 /* ───────── Floor-plan dialog ───────── */
 const idx = $('#index');
-$('#indexList').innerHTML = [entranceRoom, ...rooms].map(r => `<div><h3><em>${esc(r.n || '·')}</em>${esc(r.name)}</h3><ul>${[...r.objects, ...(r.pairs || [])].map(o => `<li><button type="button" data-ob="${esc(o.id)}">${o.kind === 'pair' ? cmp() : mark(o.stratum)}<span>${rich(o.title)}</span></button></li>`).join('')}</ul></div>`).join('');
+$('#indexList').innerHTML = [entranceRoom, ...rooms].map(r => `<div><h3><em>${esc(r.n || '·')}</em>${esc(r.name)}</h3><ul>${[...r.objects, ...(r.pairs || [])].map(o => `<li><button type="button" data-ob="${esc(o.id)}"><span>${rich(o.title)}</span></button></li>`).join('')}</ul></div>`).join('');
 $('#btnIndex').addEventListener('click', () => { idx.hidden = false; dirty = true; idx.querySelector('.x').focus(); });
 function hideIndex() { idx.hidden = true; $('#btnIndex').focus({ preventScroll: true }); }
 idx.addEventListener('click', e => {
@@ -355,35 +351,33 @@ function viewObject(o) {
   }
   if (o.stratum === 'text') {
     vStage.innerHTML = `<div class="v-text"><p class="ar" lang="ar" dir="rtl">${esc(o.ar)}</p></div>`;
-    return `${mark('text')}<h1 class="vt">${rich(o.title)}</h1>
+    return `<h1 class="vt">${rich(o.title)}</h1>
       <dl class="tomb"><dd class="maker">${esc(o.source)}</dd>${o.narrator ? `<dd>${esc(U.narratedBy)} ${esc(o.narrator)}</dd>` : ''}<dd>${esc(o.compiler)}</dd></dl>
       <div class="pop-label tr"><p>${rich(o.en)}</p>${o.more ? `<p class="more">${rich(o.more)}</p>` : ''}</div>
       <p class="small">${rich(U.translationNote)}</p>`;
   }
   if (o.empty) {
     vStage.innerHTML = `<div class="v-empty">${esc(U.noImage)}</div>`;
-    return `${mark(o.stratum)}<h1 class="vt">${rich(o.title)}</h1><div class="pop-label"><p>${rich(o.emptyLine)}</p></div>`;
+    return `<h1 class="vt">${rich(o.title)}</h1><div class="pop-label"><p>${rich(o.emptyLine)}</p></div>`;
   }
   vStage.innerHTML = `<div class="v-row"><div class="v-art ${o.stratum === 'screen' ? 'screen' : ''}"><div class="v-img"><img id="vImg" src="${esc(o.img)}" alt="${esc(plain(o.title))}" title="${esc(U.fullScreenTitle)}"></div></div></div>
     <div class="v-tools"><button type="button" id="tFull">${esc(U.fullScreen)}</button></div>`;
-  return `${mark(o.stratum)}<h1 class="vt">${rich(o.title)}</h1>${tomb(o)}
+  return `<h1 class="vt">${rich(o.title)}</h1>${tomb(o)}
     <div class="pop-label">${body(o.label, o.brief, U.draftLabel)}</div>${srcList(o)}`;
 }
 function viewRoom(r) {
   vStage.innerHTML = `<div class="v-wall" style="${wallVars(r)}"><div class="wt-num">${esc(RL(r))}</div><div class="v-name">${esc(r.name)}</div><div class="wt-ar ar">${esc(r.ar)}</div><div class="wt-gloss">${esc(r.gloss)}</div><div class="wt-claim">${esc(r.ask || '')}</div></div>`;
-  return `${r.note ? `<p class="flag"><b>${esc(U.contentNote)}</b> ${esc(r.note)}</p>` : ''}<div class="pop-label">${body(r.text, r.brief, U.draftRoom)}</div>${quoteHTML(r.quote)}
-    <div class="look"><b>${esc(U.inThisRoom)}</b><ul class="in-list">${[...r.objects, ...(r.pairs || [])].map(o => `<li><button type="button" data-goto="${esc(o.id)}">${o.kind === 'pair' ? cmp() : mark(o.stratum)} ${rich(o.title)}</button></li>`).join('')}</ul></div>${srcList(r)}`;
+  return `${r.note ? `<p class="flag"><b>${esc(U.contentNote)}</b> ${esc(r.note)}</p>` : ''}<div class="pop-label">${body(r.text, r.brief, U.draftRoom)}</div>${quoteHTML(r.quote)}${srcList(r)}`;
 }
 function viewIntro() {
   vStage.innerHTML = `<div class="v-wall" style="${wallVars(entranceRoom)}"><div class="v-name">${esc(EX.title)}</div><div class="wt-gloss">${esc(EX.subtitle)}</div><div class="wt-num" style="margin-top:12px">${esc(EX.author)} · ${esc(EX.course)}</div></div>`;
-  return `<div class="pop-label">${body(I.text, I.brief, U.draftIntro)}</div>${quoteHTML(I.quote)}
-    <div class="look"><b>${esc(U.howToRead)}</b><ul class="in-room legend">${Object.keys(EX.strata).map(k => `<li>${mark(k)}<span>${esc(EX.strata[k].line)}</span></li>`).join('')}</ul></div>${argList(U.argumentIntro, 'ask')}${srcList(I)}`;
+  return `<div class="pop-label">${body(I.text, I.brief, U.draftIntro)}</div>${quoteHTML(I.quote)}${argList(U.argumentIntro, 'ask')}${srcList(I)}`;
 }
 function viewExit() {
   vStage.innerHTML = `<div class="v-wall" style="${wallVars({ color: '#F4F1EA' })}"><div class="wt-num">${esc(U.exit)}</div><div class="v-name">${esc(ex.title || U.exit)}</div></div>`;
   return `${ex.thesis ? `<div class="thesis"><b>${esc(U.argumentLabel)}</b><p>${rich(ex.thesis)}</p></div>` : ''}<div class="pop-label">${body(ex.text, ex.brief, U.draftExit)}</div>
     ${argList(U.argumentExit, 'claim')}<div class="look"><b>${esc(U.readOne)}</b><p>${rich(ex.yourTurn)}</p></div>
-    <p class="link"><button type="button" data-goto="note">${esc(U.readNote)}</button></p><p class="link"><a href="${esc(EX.statementUrl)}">${esc(U.readStatement)}</a></p>${EX.credits.map(c => `<p class="small">${rich(c)}</p>`).join('')}
+    <p class="link"><button type="button" data-goto="note">${esc(U.readNote)}</button></p>${EX.statementUrl ? `<p class="link"><a href="${esc(EX.statementUrl)}">${esc(U.readStatement)}</a></p>` : ''}${EX.credits.map(c => `<p class="small">${rich(c)}</p>`).join('')}
     <div class="srcs bib"><b>${esc(U.bibliography)}</b><ul>${(EX.bibliography || []).map(x => `<li>${rich(x)}</li>`).join('')}</ul></div>`;
 }
 

@@ -15,7 +15,6 @@
 
    Where things are, top to bottom:
      1. Exhibition ............. title, subtitle, author, course
-     2. Legend ................. "Text / Page / Screen"
      3. Entrance hall .......... introduction, quotation, the first object
      4. Rooms .................. I Istanbul, II The End at Court,
                                  III The Last Day, Coda Online 2012
@@ -40,14 +39,7 @@ window.EXHIBITION = {
   subtitle: "Picturing the end of the world in Islamic art",
   author: "Mustafa Tajammul",
   course: "NES 213",
-  statementUrl: "https://claude.ai/artifact/E6iKjXs3RUMxE15VUGn3aG",
-
-  /* ═════════════ 2. Legend ═════════════ */
-  strata: {
-    text:   { name: "Text",   line: "Qurʾān and ḥadīth, 7th–9th centuries." },
-    page:   { name: "Page",   line: "Manuscript painting, about 1375–1630." },
-    screen: { name: "Screen", line: "Image posted online, 2012." }
-  },
+  statementUrl: "",
 
   uses: {},
 
@@ -300,13 +292,11 @@ window.EXHIBITION = {
     /* Entrance hall walls */
     aboutExhibition: "About this exhibition",
     clickIntro: "Click to read the introduction",
-    howToRead: "How to read the rooms",
     keyWall: "Each room is one place and time: Ottoman Istanbul, the courts of Iran, the Deccan and Istanbul, the last pages of an Ottoman book, and the internet in 2012. Look at the clothes, the buildings and the people watching.",
     argumentIntro: "The route",
 
     /* Room walls */
     clickRoom: "Click to read the room text",
-    inThisRoom: "In this room",
     contentNote: "Content note",
     screenSign: "Twenty-first century",   // sign at the partition before the screen layer
 
