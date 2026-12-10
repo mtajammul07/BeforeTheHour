@@ -4,7 +4,7 @@
 const EX = window.EXHIBITION, U = EX.ui;
 const W = 1400, FL = 330, CE = -430, WH = FL - CE, WY = (FL + CE) / 2, P = 760, SEG = 1000;
 const AW = 520, PW = (W - AW) / 2, SIDE = 402, GAP = 660, LEAD = 720, ANG = 32, ROOMGAP = 900;
-const START = 1150, GZ = 600;
+const START = 1350, GZ = 600;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -26,9 +26,9 @@ $$('[data-ui]').forEach(el => { el.innerHTML = rich(U[el.dataset.ui] ?? '').repl
 $$('[data-ui-label]').forEach(el => el.setAttribute('aria-label', U[el.dataset.uiLabel] ?? ''));
 
 /* ───────── Data: one list of things to look at, in walking order ───────── */
-const I = EX.intro, gw = I.gateway;
-const entranceRoom = { id: 'entrance', n: '', name: U.entranceHall, color: '#F4F1EA', dark: false, quote: I.quote, objects: [gw] };
-gw.room = entranceRoom;
+const I = EX.intro, gw = I.gateway || null;   // an entrance artwork is optional
+const entranceRoom = { id: 'entrance', n: '', name: U.entranceHall, color: '#F4F1EA', dark: false, accent: '#A07A33', quote: I.quote, objects: gw ? [gw] : [] };
+if (gw) gw.room = entranceRoom;
 const objects = [], rooms = [];
 const textOf = room => room.id === 'entrance' ? { en: I.quote.en, source: I.quote.cite } : room.objects.find(o => o.stratum === 'text' && !o.empty);
 EX.rooms.forEach(r => {
@@ -36,7 +36,7 @@ EX.rooms.forEach(r => {
   (r.pairs || []).forEach((p, i) => Object.assign(p, { id: `${r.id}-pair${i + 1}`, kind: 'pair', stratum: 'pair', room: r }));
 });
 (EX.refs || []).forEach(o => { o.room = EX.rooms.find(r => r.id === o.room) || entranceRoom; });
-const findObj = id => [gw, ...EX.rooms.flatMap(r => [...r.objects, ...(r.pairs || [])]), ...(EX.refs || [])].find(o => o.id === id);
+const findObj = id => [...entranceRoom.objects, ...EX.rooms.flatMap(r => [...r.objects, ...(r.pairs || [])]), ...(EX.refs || [])].find(o => o.id === id);
 const RL = r => r.id === 'entrance' ? U.entranceHall : r.n === 'Coda' ? r.n : `${U.room} ${r.n}`;
 
 /* ───────── Build the world ───────── */
@@ -56,7 +56,7 @@ const STAR = (() => {
   const pg = `points="${pts.join(' ')}"`;
   return `<svg viewBox="0 0 900 900"><polygon ${pg} fill="#e6e0d5" stroke="#4a3a2c" stroke-width="16"/><polygon ${pg} fill="none" stroke="#4a3a2c" stroke-width="4" transform="translate(450 450) scale(.84) translate(-450 -450)"/></svg>`;
 })();
-const wallVars = r => `--wall:${r.color};--wink:${r.dark ? '#f5f0ea' : '#1b1513'}`;
+const wallVars = r => `--wall:${r.color};--wink:${r.dark ? '#f5f0ea' : '#1b1513'};--acc:${r.accent || '#A07A33'}`;
 
 function quoteHTML(q) {
   return `<blockquote class="wq"><p class="ar" lang="ar" dir="rtl">${esc(q.ar)}</p><p class="wq-en">${rich(plain(q.en))}</p><cite>${esc(q.cite)}</cite></blockquote>`;
@@ -74,7 +74,7 @@ function arch(z, left, right, lintel, room, hit) {
   const l = plane('pillar', PW, WH, -(AW / 2 + PW / 2), WY, z, '', left, z, st);
   const rr = plane('pillar', PW, WH, AW / 2 + PW / 2, WY, z, '', right, z, st);
   if (hit) { l.dataset.open = hit; rr.dataset.open = hit; l.classList.add('hit'); rr.classList.add('hit'); }
-  plane('lintel', AW, 240, 0, CE + 120, z, '', `<svg class="archsvg" viewBox="0 0 600 240" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H600V240H600A300 150 0 0 0 0 240Z" fill="#f7f5f1"/><path d="M598 240A298 148 0 0 0 2 240" fill="none" stroke="#b08a3e" stroke-width="3" opacity=".75"/></svg>` + lintel);
+  plane('lintel', AW, 240, 0, CE + 120, z, '', `<svg class="archsvg" viewBox="0 0 600 240" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H600V240H600A300 108 0 0 0 0 240Z" fill="#f7f5f1"/><path d="M598 240A298 106 0 0 0 2 240" fill="none" style="stroke:var(--acc)" stroke-width="3" opacity=".8"/><path d="M590 240A290 98 0 0 0 10 240" fill="none" stroke="#b08a3e" stroke-width="1" opacity=".55"/><g transform="translate(300 112)" style="fill:var(--acc)"><rect x="-8" y="-8" width="16" height="16"/><rect x="-8" y="-8" width="16" height="16" transform="rotate(45)"/><circle r="3.2" fill="#f7f5f1"/></g></svg>` + lintel, z, st);
 }
 function card(o) {
   if (o.kind === 'pair') return `<div class="tcard"><b class="ct">${esc(U.compare)}</b><div>${rich(o.title)}</div></div>`;
@@ -88,13 +88,13 @@ function display(o, x, z) {
   if (o.kind === 'pair') {
     const a = findObj(o.a), b = o.b ? findObj(o.b) : null, c = o.c ? findObj(o.c) : null;
     const m = q => q ? `<div class="mat sm${q.ref ? ' ref' : ''}"><img src="${esc(thumb(q.img))}" alt="" decoding="async"></div>` : `<div class="mat sm miss">${esc(U.notShown)}</div>`;
-    html = `<div class="spot"></div><div class="fwall"></div><div class="pairbox${c ? ' three' : ''}">${m(a)}${m(b)}${c ? m(c) : ''}</div>${card(o)}`; cls = 'hung pair';
+    html = `<div class="spot"></div><div class="fwall"></div><div class="lamp pr"></div><div class="pairbox${c ? ' three' : ''}">${m(a)}${m(b)}${c ? m(c) : ''}</div>${card(o)}`; cls = 'hung pair';
   } else if (o.img) {
-    html = `<div class="spot"></div><div class="fwall"></div><div class="mat ${o.stratum === 'screen' ? 'black' : ''}"><img src="${esc(thumb(o.img))}" alt="" decoding="async"></div>${card(o)}`;
+    html = `<div class="spot"></div><div class="fwall"></div><div class="lamp"></div><div class="mat ${o.stratum === 'screen' ? 'black' : ''}"><img src="${esc(thumb(o.img))}" alt="" decoding="async"></div>${card(o)}`;
     cls = 'hung' + (o.dim ? ' dim' : '') + (o.stratum === 'screen' ? ' screen' : '');
   } else if (o.stratum === 'text') {
     w = 460; h = 600;
-    html = `<div class="spot"></div><div class="fwall"></div><div class="plaque"><p class="ar" lang="ar" dir="rtl">${esc(o.ar)}</p><div class="pq-rule"></div><p class="pq-src">${esc(o.source)}</p></div>${card(o)}`; cls = 'hung text';
+    html = `<div class="spot"></div><div class="fwall"></div><div class="lamp tx"></div><div class="plaque"><p class="ar" lang="ar" dir="rtl">${esc(o.ar)}</p><div class="pq-rule"></div><p class="pq-src">${esc(o.source)}</p></div>${card(o)}`; cls = 'hung text';
   } else {
     w = 420; h = 560;
     html = `<div class="spot"></div><div class="case"><div class="glass"><div class="vit-empty">${esc(U.noImage)}</div></div><div class="plinth"></div></div>${card(o)}`; cls = 'cased';
@@ -107,7 +107,7 @@ function display(o, x, z) {
 /* entrance hall */
 const ENTZ = 300;
 plane('star', 900, 900, 0, FL - 8, GZ, 'rotateX(90deg)', STAR);
-Object.assign(gw, { x: -SIDE, z: ENTZ }); gw.node = display(gw, -SIDE, ENTZ); objects.push(gw);
+if (gw) { Object.assign(gw, { x: -SIDE, z: ENTZ }); gw.node = display(gw, -SIDE, ENTZ); objects.push(gw); }
 const keyHTML = `<div class="keyp">
   <p>${rich(U.keyWall)}</p><div class="wt-more">${esc(U.clickIntro)}</div></div>`;
 const kp = plane('disp keywall', 460, 600, SIDE, FL - 300, ENTZ, `rotateY(${-ANG}deg)`, `<div class="fwall"></div>${keyHTML}`, ENTZ + 200, wallVars(entranceRoom));
@@ -118,7 +118,7 @@ arch(0,
   `<div class="title-wall"><div class="t1">${esc(EX.title)}</div><div class="t2">${esc(EX.subtitle)}</div></div>`, entranceRoom, 'intro');
 
 let z = 0;
-const spans = [{ id: 'entrance', a: START + 500, b: 0, color: entranceRoom.color }];
+const spans = [{ id: 'entrance', a: START + 500, b: 0, color: entranceRoom.color, accent: entranceRoom.accent }];
 EX.rooms.forEach(room => {
   z -= ROOMGAP;
   const zA = z;
@@ -130,7 +130,7 @@ EX.rooms.forEach(room => {
     if (o.stratum === 'screen' && k > 0) {   // a partition before the screen layer
       const pz = oz + GAP / 2;
       plane('partline', W - 120, 6, 0, FL - 2, pz, 'rotateX(90deg)');
-      plane('partsign', 300, 70, ox > 0 ? -SIDE + 40 : SIDE - 40, FL - 260, pz, `rotateY(${ox > 0 ? 50 : -50}deg)`, `<span>${esc(U.screenSign)}</span>`, pz + 100);
+      plane('partsign', 300, 70, ox > 0 ? -(W / 2 - 6) : (W / 2 - 6), FL - 300, pz, `rotateY(${ox > 0 ? 90 : -90}deg)`, `<span>${esc(U.screenSign)}</span>`, pz + 160, wallVars(rooms.length ? room : entranceRoom));
     }
     Object.assign(o, { x: ox, z: oz });
     o.node = display(o, ox, oz);
@@ -139,12 +139,12 @@ EX.rooms.forEach(room => {
   const zEnd = zA - LEAD - (list.length - 1) * GAP - 300;
   if (room.coda) plane('coda', 420, 200, -SIDE - 20, -60, zEnd + 60, `rotateY(${ANG}deg)`, `<p>${rich(room.coda)}</p>`, zEnd + 260, wallVars(room));
   rooms.push(Object.assign(room, { zA, zEnd }));
-  spans.push({ id: room.id, a: zA, b: zEnd - 220, color: room.color });
+  spans.push({ id: room.id, a: zA, b: zEnd - 220, color: room.color, accent: room.accent });
   z = zEnd;
 });
 for (let i = 1; i < spans.length; i++) spans[i].b = spans[i + 1] ? spans[i + 1].a : z - 700;
 const EXITZ = z - 700;
-spans.push({ id: 'exit', a: EXITZ, b: EXITZ - SEG, color: '#F4F1EA' });
+spans.push({ id: 'exit', a: EXITZ, b: EXITZ - SEG, color: '#F4F1EA', accent: '#A07A33' });
 const ex = EX.exit;
 const exitWall = plane('exit-wall hit', W, WH, 0, WY, EXITZ, '',
   `<div class="wt-num">${esc(U.exit)}</div><h2 class="wt-name">${esc(ex.title || U.exit)}</h2>${ex.thesis ? `<p class="wt-thesis">${rich(ex.thesis)}</p>` : ''}<div class="wt-rule"></div>
@@ -153,18 +153,18 @@ const exitWall = plane('exit-wall hit', W, WH, 0, WY, EXITZ, '',
    <div class="wt-gloss" style="margin-top:auto">${esc(EX.author)} · ${esc(EX.course)}</div>`, EXITZ, wallVars({ color: '#F4F1EA' }));
 exitWall.dataset.open = 'exit';
 const NOTEZ = EXITZ + 150;
-const noteWall = plane('disp keywall', 460, 600, -SIDE - 60, FL - 300, NOTEZ, `rotateY(${ANG}deg)`,
+const noteWall = !ex.note ? null : plane('disp keywall', 460, 600, -SIDE - 60, FL - 300, NOTEZ, `rotateY(${ANG}deg)`,
   `<div class="fwall"></div><div class="keyp"><div class="wt-num">${esc(U.noteTitle)}</div><p>${rich(U.noteTeaser)}</p><div class="wt-more">${esc(U.clickNote)}</div></div>`, NOTEZ + 200, wallVars({ color: '#F4F1EA', dark: false }));
-noteWall.dataset.open = 'note';
+if (noteWall) noteWall.dataset.open = 'note';
 const MAXZ = START, MINZ = EXITZ + 820;
 
 /* painted walls and floor, cut at each room's arch so every room takes its colour */
 for (const sp of spans) {
   for (let s = sp.a; s > sp.b + 1; s -= SEG) {
-    const len = Math.min(SEG, s - sp.b), c = s - len / 2, st = `--wall:${sp.color}`;
-    plane('wall', len, WH, -W / 2, WY, c, 'rotateY(90deg)', '', s, st);
-    plane('wall', len, WH, W / 2, WY, c, 'rotateY(-90deg)', '', s, st);
-    plane('floor', W, len, 0, FL, c, 'rotateX(90deg)', '', s);
+    const len = Math.min(SEG, s - sp.b), c = s - len / 2, st = `--wall:${sp.color};--acc:${sp.accent || '#A07A33'}`;
+    plane('wall', len + 4, WH, -W / 2, WY, c, 'rotateY(90deg)', '', s, st);
+    plane('wall', len + 4, WH, W / 2, WY, c, 'rotateY(-90deg)', '', s, st);
+    plane('floor', W + 4, len + 4, 0, FL, c, 'rotateX(90deg)', '', s, st);
   }
 }
 
@@ -194,8 +194,9 @@ function frame(t) {
   if (!still && raw > 26 && raw < 200) { if (++slow > 30 && DRAW > 3000) { DRAW = 3000; slow = 0; } } else if (slow > 0) slow--;
   world.style.transform = `translateZ(${P}px) rotateY(${yaw.toFixed(3)}deg) translate3d(0,0,${(-camZ).toFixed(2)}px)`;
   for (const it of items) {
-    const hide = it.zNear > camZ + 2 || camZ - it.z > DRAW;
+    const far = camZ - it.z, hide = it.zNear > camZ + 2 || far > DRAW;
     if (it.hidden !== hide) { it.node.style.visibility = hide ? 'hidden' : ''; it.hidden = hide; }
+    if (!hide) { const f = far > DRAW - 900 ? Math.round(clamp((DRAW - far) / 900, 0, 1) * 20) / 20 : 1; if (it.fade !== f) { it.node.style.opacity = f < 1 ? f : ''; it.fade = f; } }
   }
   let best = null, bd = 1e9;
   for (const o of objects) { const d = camZ - o.z; if (d > 260 && d < 1250 && d < bd) { bd = d; best = o; } }
@@ -218,8 +219,8 @@ function planSVG(big) {
   const py = xx => H / 2 + (xx / (W / 2)) * (H / 2 - padY);
   const top = py(-W / 2), bot = py(W / 2), r = big ? 7 : 4.6;
   let s = `<svg viewBox="0 0 ${VBW} ${H}" role="img" aria-label="${esc(U.floorPlanAria)}">`;
-  const zones = [{ id: 'entrance', num: U.entranceShort, name: U.entranceHall, a: START + 200, b: 0, color: entranceRoom.color }, ...rooms.map((rm, i) => ({ id: rm.id, num: rm.n, name: rm.name, a: rm.zA, b: rooms[i + 1] ? rooms[i + 1].zA : EXITZ, color: rm.color }))];
-  for (const zn of zones) s += `<rect class="roomhit" data-room="${zn.id}" x="${px(zn.a)}" y="${top}" width="${px(zn.b) - px(zn.a)}" height="${bot - top}" style="fill:${zn.color}"><title>${esc(zn.name)}</title></rect>`;
+  const zones = [{ id: 'entrance', num: U.entranceShort, name: U.entranceHall, a: START + 200, b: 0, color: entranceRoom.color }, ...rooms.map((rm, i) => ({ id: rm.id, num: rm.n, name: rm.name, a: rm.zA, b: rooms[i + 1] ? rooms[i + 1].zA : EXITZ, color: rm.color, accent: rm.dark ? null : rm.accent }))];
+  for (const zn of zones) s += `<rect class="roomhit" data-room="${zn.id}" x="${px(zn.a)}" y="${top}" width="${px(zn.b) - px(zn.a)}" height="${bot - top}" style="fill:${zn.accent || zn.color}"><title>${esc(zn.name)}</title></rect>`;
   s += `<path class="wallL" d="M${px(START + 200)} ${top}H${px(EXITZ)}V${bot}H${px(START + 200)}"/>`;
   for (const za of [0, ...rooms.map(rm => rm.zA)]) s += `<path class="wallL" d="M${px(za)} ${top}V${py(-AW / 2)}M${px(za)} ${py(AW / 2)}V${bot}"/>`;
   for (const zn of zones) s += `<text class="num" x="${(px(zn.a) + px(zn.b)) / 2}" y="${H / 2 + (big ? 5 : 4.5)}">${esc(zn.num)}</text>`;
@@ -318,7 +319,7 @@ function jump(dir) {
 
 /* ───────── Floor-plan dialog ───────── */
 const idx = $('#index');
-$('#indexList').innerHTML = [entranceRoom, ...rooms].map(r => `<div><h3><em>${esc(r.n || '·')}</em>${esc(r.name)}</h3><ul>${[...r.objects, ...(r.pairs || [])].map(o => `<li><button type="button" data-ob="${esc(o.id)}"><span>${rich(o.title)}</span></button></li>`).join('')}</ul></div>`).join('');
+$('#indexList').innerHTML = [entranceRoom, ...rooms].filter(r => r.objects.length || r.pairs?.length).map(r => `<div><h3><em>${esc(r.n || '·')}</em>${esc(r.name)}</h3><ul>${[...r.objects, ...(r.pairs || [])].map(o => `<li><button type="button" data-ob="${esc(o.id)}"><span>${rich(o.title)}</span></button></li>`).join('')}</ul></div>`).join('');
 $('#btnIndex').addEventListener('click', () => { idx.hidden = false; dirty = true; idx.querySelector('.x').focus(); });
 function hideIndex() { idx.hidden = true; $('#btnIndex').focus({ preventScroll: true }); }
 idx.addEventListener('click', e => {
@@ -335,6 +336,7 @@ function tomb(o) {
   const rp = o.repro ? `<dd class="bw">${esc(o.repro)}</dd>` : o.bw ? `<dd class="bw">${esc(U.bwDefault)}</dd>` : '';
   return `<dl class="tomb"><dd class="maker">${esc(o.maker)}</dd><dd><em>${esc(o.book)}</em></dd><dd>${esc(o.place)}, ${d}</dd>${o.medium ? `<dd>${esc(o.medium)}</dd>` : ''}<dd>${esc(o.collection)}</dd>${rp}</dl>`;
 }
+const whoHTML = o => (o.who || []).map(k => EX.figures?.[k]).filter(Boolean).map(f => `<div class="who"><b>${esc(f.q)}</b><p>${rich(f.text)}</p>${f.sources?.length ? `<p class="who-src">${f.sources.map(rich).join(' · ')}</p>` : ''}</div>`).join('');
 const srcList = o => o?.sources?.length ? `<div class="srcs"><b>${esc(U.sources)}</b><ul>${o.sources.map(x => `<li>${rich(x)}</li>`).join('')}</ul></div>` : '';
 const argList = (h, f) => `<div class="look"><b>${esc(h)}</b><ol class="arg">${rooms.map(r => `<li><button type="button" data-goto="room:${esc(r.id)}"><span class="an">${esc(r.n)}</span><span><b>${rich(r[f] || '')}</b><br><small>${esc(r.name)}</small></span></button></li>`).join('')}</ol></div>`;
 const roomLine = o => o.room.id === 'entrance' ? esc(U.entranceHall) : `${esc(RL(o.room))} · ${esc(o.room.name)}`;
@@ -354,7 +356,7 @@ function viewObject(o) {
     return `<h1 class="vt">${rich(o.title)}</h1>
       <dl class="tomb"><dd class="maker">${esc(o.source)}</dd>${o.narrator ? `<dd>${esc(U.narratedBy)} ${esc(o.narrator)}</dd>` : ''}<dd>${esc(o.compiler)}</dd></dl>
       <div class="pop-label tr"><p>${rich(o.en)}</p>${o.more ? `<p class="more">${rich(o.more)}</p>` : ''}</div>
-      <p class="small">${rich(U.translationNote)}</p>`;
+      <p class="small">${rich(U.translationNote)}</p>${whoHTML(o)}`;
   }
   if (o.empty) {
     vStage.innerHTML = `<div class="v-empty">${esc(U.noImage)}</div>`;
@@ -363,7 +365,7 @@ function viewObject(o) {
   vStage.innerHTML = `<div class="v-row"><div class="v-art ${o.stratum === 'screen' ? 'screen' : ''}"><div class="v-img"><img id="vImg" src="${esc(o.img)}" alt="${esc(plain(o.title))}" title="${esc(U.fullScreenTitle)}"></div></div></div>
     <div class="v-tools"><button type="button" id="tFull">${esc(U.fullScreen)}</button></div>`;
   return `<h1 class="vt">${rich(o.title)}</h1>${tomb(o)}
-    <div class="pop-label">${body(o.label, o.brief, U.draftLabel)}</div>${srcList(o)}`;
+    <div class="pop-label">${body(o.label, o.brief, U.draftLabel)}</div>${whoHTML(o)}${srcList(o)}`;
 }
 function viewRoom(r) {
   vStage.innerHTML = `<div class="v-wall" style="${wallVars(r)}"><div class="wt-num">${esc(RL(r))}</div><div class="v-name">${esc(r.name)}</div><div class="wt-ar ar">${esc(r.ar)}</div><div class="wt-gloss">${esc(r.gloss)}</div><div class="wt-claim">${esc(r.ask || '')}</div></div>`;
@@ -377,8 +379,8 @@ function viewExit() {
   vStage.innerHTML = `<div class="v-wall" style="${wallVars({ color: '#F4F1EA' })}"><div class="wt-num">${esc(U.exit)}</div><div class="v-name">${esc(ex.title || U.exit)}</div></div>`;
   return `${ex.thesis ? `<div class="thesis"><b>${esc(U.argumentLabel)}</b><p>${rich(ex.thesis)}</p></div>` : ''}<div class="pop-label">${body(ex.text, ex.brief, U.draftExit)}</div>
     ${argList(U.argumentExit, 'claim')}<div class="look"><b>${esc(U.readOne)}</b><p>${rich(ex.yourTurn)}</p></div>
-    <p class="link"><button type="button" data-goto="note">${esc(U.readNote)}</button></p>${EX.statementUrl ? `<p class="link"><a href="${esc(EX.statementUrl)}">${esc(U.readStatement)}</a></p>` : ''}${EX.credits.map(c => `<p class="small">${rich(c)}</p>`).join('')}
-    <div class="srcs bib"><b>${esc(U.bibliography)}</b><ul>${(EX.bibliography || []).map(x => `<li>${rich(x)}</li>`).join('')}</ul></div>`;
+    ${ex.note ? `<p class="link"><button type="button" data-goto="note">${esc(U.readNote)}</button></p>` : ''}${EX.statementUrl ? `<p class="link"><a href="${esc(EX.statementUrl)}">${esc(U.readStatement)}</a></p>` : ''}${EX.credits.map(c => `<p class="small">${rich(c)}</p>`).join('')}
+    ${EX.bibliography?.length ? `<div class="srcs bib"><b>${esc(U.bibliography)}</b><ul>${EX.bibliography.map(x => `<li>${rich(x)}</li>`).join('')}</ul></div>` : ''}`;
 }
 
 function viewNote() {
@@ -387,6 +389,7 @@ function viewNote() {
 }
 const seq = () => objects;
 function render(key) {
+  if (key === 'note' && !ex.note) key = 'exit';
   let label, top;
   if (key === 'intro') { label = viewIntro(); top = esc(U.entranceHall); curObj = null; }
   else if (key === 'exit') { label = viewExit(); top = esc(U.exit); curObj = null; }

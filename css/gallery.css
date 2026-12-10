@@ -352,3 +352,59 @@ tbody th{font:600 12.5px var(--sans);color:var(--ink2);white-space:nowrap}
 /* overflow:hidden on a 3D panel drops it from Chrome's hit-testing, which made the arches unclickable.
    The room text inside keeps its own clipping (.wt-body), so nothing spills. */
 .pillar{overflow:visible}
+
+.who{margin:18px 0 6px;padding:12px 16px;background:#EFE8DA;border-left:3px solid var(--ink2)}
+.who>b{display:block;font:700 14px var(--sans);margin-bottom:4px}
+.who p{margin:0;line-height:1.6;font-size:15.5px}
+.who .who-src{margin-top:6px;font:12.5px/1.5 var(--sans);color:var(--ink2)}
+
+/* ── polish: gallery white with a room accent drawn from its paintings ── */
+.wt-num{color:var(--acc,currentColor);letter-spacing:.04em}
+.wt-rule{background:var(--acc,currentColor)}
+.lintel span{color:var(--acc,var(--ink2))}
+.pillar{box-shadow:inset 10px 0 0 rgba(0,0,0,.04),inset -10px 0 0 rgba(255,255,255,.08),inset 0 -44px 0 rgba(0,0,0,.08),inset 0 4px 0 var(--acc,#b08a3e)}
+.pillar.hover{box-shadow:inset 0 0 0 4px rgba(255,229,143,.9),inset 0 4px 0 var(--acc,#b08a3e)}
+.wt-claim{color:var(--wink)}
+.floor{background:repeating-linear-gradient(90deg,transparent 0 173px,rgba(120,108,92,.10) 173px 175px),repeating-linear-gradient(0deg,transparent 0 173px,rgba(120,108,92,.10) 173px 175px),var(--stone)}
+.fwall{box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),inset 0 3px 0 color-mix(in srgb,var(--acc,#b08a3e) 55%,transparent)}
+.hung .mat{box-shadow:0 0 0 1px var(--edge),0 6px 14px rgba(40,30,20,.16),0 1px 3px rgba(40,30,20,.12)}
+.tcard{border-top:3px solid var(--acc,#b08a3e)}
+.planbox .roomhit{opacity:.26}
+.planbox .roomhit:hover,.planbox .roomhit.cur{opacity:.55}
+.v-wall .wt-num{color:var(--acc,currentColor)}
+#hint{border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.08);font-size:13px}
+.floor{--stone:#d9d0c1}
+#gallery{background:linear-gradient(#e9e3d8,#efe9df 46%,#d9d0c1 54%)}
+
+/* ── trims ── */
+/* lighter stone floor with a carpet runner edged in the room accent */
+.floor{--stone:#e8e2d7;background:
+  linear-gradient(90deg,transparent 0 500px,var(--acc) 500px 504px,transparent 504px 512px,color-mix(in srgb,var(--acc) 55%,transparent) 512px 514px,color-mix(in srgb,var(--acc) 9%,#f1ebe1) 514px 890px,color-mix(in srgb,var(--acc) 55%,transparent) 890px 892px,transparent 892px 900px,var(--acc) 900px 904px,transparent 904px),
+  repeating-linear-gradient(90deg,transparent 0 173px,rgba(120,108,92,.08) 173px 175px),
+  repeating-linear-gradient(0deg,transparent 0 173px,rgba(120,108,92,.08) 173px 175px),var(--stone)}
+#gallery{background:linear-gradient(#ece6dc,#f1ece3 46%,#e8e2d7 54%)}
+#atmos{opacity:.55}
+/* walls: a crown moulding and an accent line along the baseboard */
+.wall{background:
+  linear-gradient(to bottom,rgba(255,250,236,.26),rgba(255,250,236,0) 38%),
+  linear-gradient(to bottom,#f6f2ea 0 14px,rgba(0,0,0,.10) 14px 15px,transparent 15px 22px,color-mix(in srgb,var(--acc,#b08a3e) 45%,transparent) 22px 24px,transparent 24px calc(100% - 50px),var(--acc,#b08a3e) calc(100% - 50px) calc(100% - 47px),rgba(0,0,0,.18) calc(100% - 44px) calc(100% - 42px),#ddd5c8 calc(100% - 42px)),
+  var(--wall,#f4f1ea)}
+/* Azrail hangs like every other work */
+.hung.dim .fwall{background:linear-gradient(transparent calc(100% - 40px),#d9d3c9 calc(100% - 40px)),color-mix(in srgb,var(--wall) 88%,#fff)}
+.hung.dim .mat{background:var(--mat);box-shadow:0 0 0 1px var(--edge),0 6px 14px rgba(40,30,20,.16),0 1px 3px rgba(40,30,20,.12)}
+.hung.dim .spot{background:radial-gradient(ellipse at 40% 32%,rgba(255,252,240,.55),transparent 62%)}
+/* manuscript-style ruled borders (jadval) on the room walls and plaques */
+.pillar::before,.pillar::after{content:"";position:absolute;pointer-events:none}
+.pillar::before{inset:18px;border:1.5px solid color-mix(in srgb,var(--acc,#b08a3e) 70%,transparent)}
+.pillar::after{inset:23px;border:1px solid rgba(176,138,62,.55)}
+.plaque{outline:1px solid rgba(176,138,62,.5);outline-offset:-7px}
+.plaque::after{content:"";position:absolute;inset:3px;border:1px solid color-mix(in srgb,var(--acc,#b08a3e) 45%,transparent);pointer-events:none}
+.exit-wall{box-shadow:inset 0 0 0 18px #F4F1EA,inset 0 0 0 19.5px rgba(176,138,62,.7),inset 0 0 0 24px #F4F1EA,inset 0 0 0 25px rgba(176,138,62,.45)}
+/* brass picture lights */
+.lamp{position:absolute;top:26px;left:232px;width:132px;height:9px;transform:translateX(-50%);border-radius:5px;background:linear-gradient(#d9c08a,#9c7d43 60%,#6e5628);box-shadow:0 2px 3px rgba(40,30,20,.25);z-index:2;pointer-events:none}
+.lamp::before{content:"";position:absolute;left:50%;top:-18px;width:3px;height:18px;margin-left:-1.5px;background:#8a6c35}
+.lamp::after{content:"";position:absolute;left:-20%;right:-20%;top:9px;height:40px;background:radial-gradient(ellipse at 50% 0,rgba(255,240,200,.55),transparent 70%)}
+.lamp.pr{left:210px;width:170px}
+.lamp.tx{left:179px;top:30px}
+.hung.screen .lamp{display:none}
+.lintel:has(.title-wall) .archsvg g{display:none}
